@@ -17,14 +17,14 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "node node_modules/typescript7/bin/tsc",
     "test": "jest",
     "test:coverage": "jest --coverage",
     "lint": "eslint src/",
-    "build:examples": "tsc -p tsconfig.examples.json",
-    "example:bedlamp2": "tsc -p tsconfig.examples.json && node dist-examples/examples/bedlamp2-cli.js",
-    "example:discovery": "tsc -p tsconfig.examples.json && node dist-examples/examples/discovery-cli.js",
-    "example:hostname": "tsc -p tsconfig.examples.json && node dist-examples/examples/hostname-cli.js",
+    "build:examples": "node node_modules/typescript7/bin/tsc -p tsconfig.examples.json",
+    "example:bedlamp2": "node node_modules/typescript7/bin/tsc -p tsconfig.examples.json && node dist-examples/examples/bedlamp2-cli.js",
+    "example:discovery": "node node_modules/typescript7/bin/tsc -p tsconfig.examples.json && node dist-examples/examples/discovery-cli.js",
+    "example:hostname": "node node_modules/typescript7/bin/tsc -p tsconfig.examples.json && node dist-examples/examples/hostname-cli.js",
     "clean": "rm -rf dist dist-examples coverage",
     "prepublishOnly": "npm run build"
   },
@@ -34,8 +34,9 @@
     "eslint": "^9.0.0",
     "jest": "^30.2.0",
     "ts-jest": "^29.4.6",
-    "typescript": "^5.7.0",
-    "typescript-eslint": "^8.0.0"
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.0.0",
+    "typescript7": "npm:typescript@^7.1.2"
   },
   "repository": {
     "type": "git",
